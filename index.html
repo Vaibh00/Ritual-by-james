@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ritual Quiz – James Williams</title>
+  <style>
+    :root {
+      --yellow: #fff8b3;
+      --green: #c8f7c5;
+      --silver: #e6e6e6;
+      --sky: #b3e5ff;
+      --text: #1a1a1a;
+      --accent: #3b82f6;
+    }
+    body {
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(180deg,var(--yellow),var(--green),var(--sky));
+      color: var(--text);
+    }
+    header {
+      background: var(--silver);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: var(--accent);
+    }
+    header p { margin: 4px 0; }
+    main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+    section {
+      background: rgba(255,255,255,0.8);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    h2 { color: var(--accent); margin-top: 0; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #2b2b2b;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--silver);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ritual Quiz Website</h1>
+  <p>Created by <strong>James Williams</strong></p>
+  <p>X: <a href="https://x.com/Gmsniper6" target="_blank">@Gmsniper6</a> | Discord: @jackcm_wsw3</p>
+</header>
+
+<main>
+  <section>
+    <h2>About Ritual</h2>
+    <ul>
+      <li>Ritual is a platform that integrates AI directly on-chain with smart contracts.</li>
+      <li>It provides decentralized, permissionless access to AI through simple code calls.</li>
+      <li>It addresses computational integrity, privacy, and censorship resistance for AI.</li>
+      <li>Its first product, Infernet, invokes AI compute off-chain with on-chain guarantees.</li>
+      <li>Ritual aims to be the execution layer of AI in the Web3 ecosystem.</li>
+    </ul>
+  </section>
+
+  <section id="quiz">
+    <h2>Ritual Quiz (1 point per correct answer)</h2>
+    <form id="quizForm">
+      <ol>
+        <li>
+          What is Ritual?<br>
+          <label><input type="radio" name="q1" value="B"> On-chain AI integration platform</label><br>
+          <label><input type="radio" name="q1" value="X"> Social network</label>
+        </li><br>
+        <li>
+          AI models are accessed via?<br>
+          <label><input type="radio" name="q2" value="C"> A few lines of code</label><br>
+          <label><input type="radio" name="q2" value="X"> Centralized servers</label>
+        </li><br>
+        <li>
+          Challenge Ritual solves?<br>
+          <label><input type="radio" name="q3" value="B"> Privacy & censorship</label><br>
+          <label><input type="radio" name="q3" value="X"> Text formatting</label>
+        </li><br>
+        <li>
+          Name of first product?<br>
+          <label><input type="radio" name="q4" value="B"> Infernet</label><br>
+          <label><input type="radio" name="q4" value="X"> ChainNet</label>
+        </li><br>
+        <li>
+          Ritual is designed to be?<br>
+          <label><input type="radio" name="q5" value="C"> Decentralized and permissionless</label><br>
+          <label><input type="radio" name="q5" value="X"> Proprietary</label>
+        </li><br>
+        <li>
+          Not a focus for Ritual?<br>
+          <label><input type="radio" name="q6" value="C"> Central control of AI models</label><br>
+          <label><input type="radio" name="q6" value="X"> Privacy guarantees</label>
+        </li><br>
+        <li>
+          AI calls are made?<br>
+          <label><input type="radio" name="q7" value="C"> Via smart contracts bridging off-chain compute</label><br>
+          <label><input type="radio" name="q7" value="X"> Web browser only</label>
+        </li><br>
+        <li>
+          Ecosystem of?<br>
+          <label><input type="radio" name="q8" value="C"> Web3 / blockchain + AI</label><br>
+          <label><input type="radio" name="q8" value="X"> Traditional banking</label>
+        </li><br>
+        <li>
+          Ritual aims to be?<br>
+          <label><input type="radio" name="q9" value="B"> Execution layer for AI</label><br>
+          <label><input type="radio" name="q9" value="X"> Data storage layer</label>
+        </li><br>
+        <li>
+          Points per correct answer?<br>
+          <label><input type="radio" name="q10" value="B"> 1</label><br>
+          <label><input type="radio" name="q10" value="X"> 10</label>
+        </li>
+      </ol>
+      <button type="button" onclick="calculateScore()">Submit Quiz</button>
+      <div class="result" id="result"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 James Williams
+</footer>
+
+<script>
+function calculateScore(){
+  const correct = {
+    q1:'B', q2:'C', q3:'B', q4:'B', q5:'C',
+    q6:'C', q7:'C', q8:'C', q9:'B', q10:'B'
+  };
+  let score = 0;
+  for (let q in correct){
+    const ans = document.querySelector(`input[name="${q}"]:checked`);
+    if(ans && ans.value === correct[q]) score++;
+  }
+  document.getElementById('result').textContent = 
+    "You scored " + score + " / 10 points!";
+}
+</script>
+
+</body>
+</html>
